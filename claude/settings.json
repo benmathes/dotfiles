@@ -3,6 +3,12 @@
     "PYTHONUNBUFFERED": "1",
     "PYTHONIOENCODING": "utf-8"
   },
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "watch-the-watcher": "off"
+  },
   "hooks": {
     "Notification": [
       {
@@ -43,6 +49,60 @@
             "command": "cat ~/.claude/hooks/subagent-model-routing.md"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/project_behavioral_rules.py 1",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/project_behavioral_rules.py 2",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/project_behavioral_rules.py 3",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/project_behavioral_rules.py 4",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/project_behavioral_rules.py 5",
+            "timeout": 10
+          }
+        ]
       }
     ]
   },
@@ -66,16 +126,38 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-fable-5-2": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-fable-5-1": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "autoUpdatesChannel": "stable",

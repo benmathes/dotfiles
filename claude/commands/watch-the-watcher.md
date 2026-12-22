@@ -19,7 +19,7 @@ Do NOT assume a specific directory structure. Dynamically find all markdown file
 - `CONTRIBUTING.md`, `ARCHITECTURE.md`, `DEVELOPMENT.md`, or similar top-level guidance docs
 - Memory files: `.claude/memory/*.md`
 
-Use Glob with patterns like `**/CLAUDE.md`, `**/AGENTS.md`, `**/CODEX.md`, `**/.github/copilot-instructions.md`, `**/planning/**/*.md`, `**/docs/**/*.md`, `**/designs/**/*.md`, `**/{CONTRIBUTING,ARCHITECTURE,DEVELOPMENT,CONVENTIONS}.md` to find them. Report what you found before proceeding.
+Find them with the session's file-search tools (Glob where the session has it, otherwise `find` or `rg`), using patterns like `**/CLAUDE.md`, `**/AGENTS.md`, `**/CODEX.md`, `**/.github/copilot-instructions.md`, `**/planning/**/*.md`, `**/docs/**/*.md`, `**/designs/**/*.md`, `**/{CONTRIBUTING,ARCHITECTURE,DEVELOPMENT,CONVENTIONS}.md`. Report what you found before proceeding.
 
 ## Step 2: Read and analyze
 
@@ -38,8 +38,8 @@ Statements in one file that directly conflict with statements in another. Exampl
 - Policy forbids something that a design doc proposes
 
 ### 2. Stale references
-- File paths mentioned in docs that don't exist on disk (verify with Glob)
-- Function/class names referenced that don't exist in code (verify with Grep)
+- File paths mentioned in docs that don't exist on disk (check each one)
+- Function/class names referenced that don't exist in code (search the code for each)
 - Cross-references to other docs that have moved or been deleted
 - Signposts about code patterns that no longer apply
 

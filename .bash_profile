@@ -85,3 +85,7 @@ if [ -f ~/.git-completion.bash ]; then
 fi
 eval "$(direnv hook bash)"
 export PATH="$HOME/.local/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/benmathes/.local/bin:$PATH"

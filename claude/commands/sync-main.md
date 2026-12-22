@@ -55,26 +55,7 @@ If you can't confidently resolve a conflict (intent ambiguous, or it crosses con
 
 ## Step 3: Sanity check after merge
 
-Run the full test suite from the Django project root. Its location
-differs by repo layout and by branch — `deploy-surfaces/web/` after the
-surface-folders restructure, `code/` before it — so detect rather than
-assume (a hardcoded path silently tests nothing on the other layout):
-
-```bash
-for d in deploy-surfaces/web code .; do
-  [ -f "$d/manage.py" ] && cd "$d" && break
-done
-python -m pytest -q
-```
-
-Use the repo's own venv if the root carries one (`.venv/bin/python`).
-
-Also run lint/type checks on touched files:
-
-```bash
-ruff check <files>
-DJANGO_SETTINGS_MODULE=config.settings mypy <files>
-```
+Run the repo's full test suite and the lint and type checks it gates commits on, exactly as this repo documents them: its `CLAUDE.md`, its `.claude/hooks/` rules (a pre-commit rule usually names the commands), its CI workflows, and its config files (`pyproject.toml`, `package.json`, `Makefile`). Use the repo's own environment (for example a `.venv` at its root). Don't guess a command the repo doesn't name: a suite run from the wrong folder can collect nothing and still exit 0.
 
 If any test fails or check errors, investigate. A test failure after merging main means either:
 - Main introduced a regression (rare — check if main is green)
@@ -109,5 +90,5 @@ How many commits were absorbed from main, how many conflicts (if any), whether t
 - **Merge, not rebase.** Rebase rewrites history and requires force-push, which is unnecessary risk when the goal is just to resolve conflicts and absorb upstream changes.
 - Never force-push. Never use `git reset --hard` to "fix" a bad merge — `git merge --abort` is the right reversal, and only during the merge.
 - Never commit on `main`. Never skip pre-commit hooks (`--no-verify`).
-- If `bin/server` is running, leave it alone.
+- If a dev server is running from this checkout, leave it alone.
 - If anything blocks (tests fail, conflict ambiguous, push rejected), stop and surface — do not retry destructively.

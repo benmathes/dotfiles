@@ -27,6 +27,7 @@ bin/osx/com.apple.dock
 - **bin/osx/**: macOS preference scripts using `defaults write` commands
 - **vim.colors/**: Custom vim colorscheme (vilight) symlinked to `~/.vim/colors/`
 - **git-completion.bash**: Git tab-completion sourced by `.bash_profile`
+- **claude/**: Claude Code's global config; `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.claude/commands` and `~/.claude/hooks` are symlinks into it. It holds only personal, cross-repo preferences: a command, rule or step about one codebase (its paths, test commands, servers) goes in that repo's `.claude/` instead (see "Two homes" in `claude/CLAUDE.md`). `claude/hooks/project_behavioral_rules.py` is the SessionStart hook that puts a project's `.claude/hooks/*.md` into each session, in parts that fit the 10,000-character limit on what a hook can hand the model (its docstring says why and when it stays silent). Tests: `python3 -B -m unittest discover -s claude/hooks -p 'test_*.py'`
 
 ## Local Overrides
 
